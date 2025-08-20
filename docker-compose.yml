@@ -1,0 +1,22 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: always
+    ports: ["27017:27017"]
+    volumes:
+      - mongo_data:/data/db
+
+  api:
+    build: .
+    environment:
+      - PORT=4000
+      - MONGO_URI=mongodb://mongo:27017/curvvtech
+      - JWT_SECRET=super_secret_change_me
+      - RATE_LIMIT_PER_MIN=100
+    ports:
+      - "4000:4000"
+    depends_on:
+      - mongo
+
+volumes:
+  mongo_data:
